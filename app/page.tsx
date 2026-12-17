@@ -18,8 +18,13 @@ export default function Home() {
         <Work />
         <Section
           id="experience"
+          index="03"
           label="experience"
-          title="Experience & education"
+          title={
+            <>
+              Experience <em className="text-muted-foreground">& education</em>
+            </>
+          }
           intro="Where I've worked and studied."
         >
           <Timeline entries={experience} />
@@ -27,6 +32,7 @@ export default function Home() {
         <Skills />
         <Section
           id="community"
+          index="05"
           label="community"
           title={
             <>
