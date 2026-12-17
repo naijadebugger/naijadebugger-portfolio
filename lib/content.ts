@@ -9,11 +9,12 @@ export const profile = {
   firstName: 'Chibuikem',
   brand: 'NaijaDebugger',
   role: 'Frontend Developer',
-  location: 'Nsukka, Nigeria',
+  location: 'Nigeria',
   education: {
     degree: 'B.Sc. Computer Science',
     school: 'University of Nigeria, Nsukka',
     status: 'Year 3 undergraduate',
+    expectedGraduation: '2028',
   },
   // TODO: replace with real contact details.
   email: 'hello@example.com',
@@ -85,11 +86,20 @@ export const experience: TimelineEntry[] = [
     placeholder: true,
   },
   {
-    period: 'Present',
+    period: `Expected ${profile.education.expectedGraduation}`,
     title: profile.education.degree,
     org: profile.education.school,
-    points: [`${profile.education.status} studying Computer Science.`],
+    points: [
+      `Currently in year 3, expected to graduate in ${profile.education.expectedGraduation}.`,
+    ],
   },
+]
+
+export const directions = [
+  'Frontend development and user interfaces',
+  'Backend development and APIs',
+  'Artificial intelligence and machine learning',
+  'Software engineering and practical problem-solving',
 ]
 
 export const skills = {

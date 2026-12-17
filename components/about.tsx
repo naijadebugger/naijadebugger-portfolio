@@ -1,4 +1,4 @@
-import { profile } from '@/lib/content'
+import { directions, profile } from '@/lib/content'
 import { Reveal } from './reveal'
 import { Section } from './section'
 
@@ -7,6 +7,7 @@ const facts = [
   { term: 'Goes by', detail: profile.brand },
   { term: 'Studying', detail: `${profile.education.degree}, ${profile.education.school}` },
   { term: 'Status', detail: profile.education.status },
+  { term: 'Graduating', detail: `Expected ${profile.education.expectedGraduation}` },
   { term: 'Based in', detail: profile.location },
 ]
 
@@ -16,19 +17,40 @@ export function About() {
       <div className="flex flex-col gap-14 md:gap-20">
         <Reveal className="flex flex-col gap-8">
           <p className="font-serif text-3xl leading-[1.15] tracking-[-0.01em] text-pretty md:text-[2.75rem]">
-            I&apos;m {profile.name}, a frontend developer and third-year Computer Science student at the{' '}
-            {profile.education.school}.{' '}
+            I&apos;m {profile.name}, a Computer Science undergraduate at the {profile.education.school}.
+            I like building software and finding out how systems work underneath.{' '}
             <span className="text-muted-foreground">
-              NaijaDebugger is the name I build and write under — a personal developer identity, not a
-              company or an agency.
+              NaijaDebugger is the name I build under — a personal identity, not a company.
             </span>
           </p>
-          <p className="max-w-xl leading-relaxed text-pretty text-muted-foreground md:ml-auto md:text-lg">
-            My work so far has centred on the frontend: turning designs into accessible, responsive
-            interfaces and caring about the details people feel but rarely notice. I&apos;m now
-            deliberately expanding into backend development and AI/ML, so I can understand — and build
-            — the whole system, not just the surface.
-          </p>
+          <div className="flex max-w-xl flex-col gap-5 leading-relaxed text-pretty text-muted-foreground md:ml-auto md:text-lg">
+            <p>
+              Most of my hands-on experience so far is in frontend development, where I&apos;ve learned
+              to care about the people on the other side of the screen. I&apos;m now working further
+              down the stack — learning backend engineering and APIs — and exploring how artificial
+              intelligence can be applied to practical, everyday problems.
+            </p>
+            <p>
+              I&apos;m still early, and I&apos;d rather be honest about that. I learn best by building,
+              asking questions and taking the time to understand why something works.
+            </p>
+          </div>
+        </Reveal>
+
+        <Reveal delay={60} className="grid gap-6 md:grid-cols-12">
+          <h3 className="text-xs uppercase tracking-[0.16em] text-muted-foreground md:col-span-4 md:pt-5">
+            Where I&apos;m headed
+          </h3>
+          <ul className="flex flex-col border-t border-border md:col-span-8">
+            {directions.map((direction) => (
+              <li
+                key={direction}
+                className="border-b border-border py-4 font-serif text-xl leading-snug transition-colors duration-300 hover:border-border-strong md:text-2xl"
+              >
+                {direction}
+              </li>
+            ))}
+          </ul>
         </Reveal>
 
         <Reveal delay={100}>
