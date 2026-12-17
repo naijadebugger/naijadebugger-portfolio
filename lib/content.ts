@@ -28,41 +28,109 @@ export const navLinks = [
   { label: 'Contact', href: '#contact' },
 ]
 
-export type Project = {
-  year: string
+export type ProjectState = 'in-progress' | 'completed' | 'ongoing'
+
+export type ProjectLink = { label: string; href: string }
+
+type BaseProject = {
+  id: string
   title: string
-  summary: string
+  category: string
+  year?: string
+  status: { state: ProjectState; label: string }
+  learning?: boolean
+  context: string
+  workedOn: string[]
   stack: string[]
-  links: { label: string; href: string }[]
-  placeholder?: boolean
+  links: ProjectLink[]
 }
+
+export type Endpoint = { method: 'GET' | 'POST' | 'PATCH' | 'DELETE'; path: string; action: string }
+
+export type Exercise = { title: string; detail: string }
+
+export type Project =
+  | (BaseProject & { layout: 'feature' })
+  | (BaseProject & { layout: 'api'; endpoints: Endpoint[] })
+  | (BaseProject & { layout: 'collection'; exercises: Exercise[] })
 
 export const projects: Project[] = [
   {
+    id: 'creatorum',
+    layout: 'feature',
+    title: 'Creatorum',
+    category: 'Web application · Frontend',
     year: '2026',
-    title: 'NaijaDebugger — Personal Portfolio',
-    summary:
-      'This site. An editorial, dark-themed portfolio built with reusable, typed components, responsive layouts and restrained motion.',
-    stack: ['Next.js', 'TypeScript', 'Tailwind CSS'],
-    links: [],
+    status: { state: 'in-progress', label: 'In progress' },
+    context:
+      'The frontend for a platform aimed at content creators: a public landing page, a dashboard for creators and a storefront view for their audience.',
+    workedOn: [
+      'Built the landing page, including a waitlist sign-up that saves entries to Supabase.',
+      'Split the app into creator and audience views with React Router, including product, cart and checkout screens.',
+      'Refactored forms to React Hook Form with Zod validation, and used TanStack Query and Zustand for data and state.',
+    ],
+    stack: [
+      'React',
+      'TypeScript',
+      'Vite',
+      'Tailwind CSS',
+      'React Router',
+      'TanStack Query',
+      'Zustand',
+      'React Hook Form',
+      'Zod',
+      'Supabase',
+    ],
+    links: [
+      { label: 'GitHub', href: 'https://github.com/naijadebugger/creatorum' },
+      { label: 'Deployment', href: 'https://creatorum.vercel.app' },
+    ],
   },
   {
-    year: 'Year',
-    title: 'Project title',
-    summary:
-      'One or two sentences on the problem, what you built and what you learned. Swap this for a real project.',
-    stack: ['Stack', 'Goes', 'Here'],
-    links: [],
-    placeholder: true,
+    id: 'product-crud-api',
+    layout: 'api',
+    title: 'Product CRUD REST API',
+    category: 'Backend · REST API',
+    year: '2026',
+    status: { state: 'completed', label: 'Completed exercise' },
+    learning: true,
+    context:
+      'A backend learning exercise: a small REST API for managing products, written to understand routing, request handling and responses in Express.',
+    workedOn: [
+      'Implemented create, read, update and delete routes for products.',
+      'Stored data in memory rather than a database, so it resets when the server restarts.',
+      'Returned 404 responses for unknown product IDs and kept IDs from being overwritten on update.',
+    ],
+    endpoints: [
+      { method: 'POST', path: '/api/products', action: 'Create' },
+      { method: 'GET', path: '/api/products', action: 'List all' },
+      { method: 'GET', path: '/api/products/:id', action: 'Read one' },
+      { method: 'PATCH', path: '/api/products/:id', action: 'Update' },
+      { method: 'DELETE', path: '/api/products/:id', action: 'Delete' },
+    ],
+    stack: ['JavaScript', 'Node.js', 'Express.js'],
+    links: [
+      { label: 'GitHub', href: 'https://github.com/naijadebugger/backend-development-learning' },
+    ],
   },
   {
-    year: 'Year',
-    title: 'Project title',
-    summary:
-      'Describe a second project — ideally one that shows your move toward backend or AI/ML work.',
-    stack: ['Stack', 'Goes', 'Here'],
+    id: 'ml-exercises',
+    layout: 'collection',
+    title: 'Machine Learning Practical Exercises',
+    category: 'Machine learning · Python',
+    status: { state: 'ongoing', label: 'Ongoing' },
+    learning: true,
+    context:
+      'A collection of hands-on exercises I am working through to build a foundation in machine learning — from preparing data to clustering, dimensionality reduction and a first look at neural units.',
+    workedOn: [],
+    exercises: [
+      { title: 'Data preprocessing', detail: 'Cleaning and preparing data before it is used for modelling.' },
+      { title: 'K-Means clustering', detail: 'Segmenting customers into groups with K-Means.' },
+      { title: 'PCA', detail: 'Reducing the dimensions of the Iris dataset with principal component analysis.' },
+      { title: 'Perceptron', detail: 'A basic perceptron model that learns the AND logic gate.' },
+    ],
+    stack: ['Python', 'NumPy', 'Pandas', 'Scikit-learn'],
     links: [],
-    placeholder: true,
   },
 ]
 
