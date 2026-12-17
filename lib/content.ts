@@ -74,17 +74,36 @@ export type TimelineEntry = {
   placeholder?: boolean
 }
 
-export const experience: TimelineEntry[] = [
+export type Role = {
+  year: string
+  type: string
+  title: string
+  org: string
+  orgShort: string
+  summary: string
+  points: string[]
+  stack: string[]
+}
+
+export const experience: Role[] = [
   {
-    period: 'Period',
-    title: 'Role title',
-    org: 'Organisation',
+    year: '2026',
+    type: 'Internship',
+    title: 'Frontend Development Intern',
+    org: 'Aid for Rural Education Access Initiative',
+    orgShort: 'AREAi',
+    summary:
+      'A frontend development internship working on the organisation’s web application projects.',
     points: [
-      'Add a real role, internship or freelance engagement here.',
-      'Keep bullet points to concrete responsibilities and outcomes.',
+      'Took part in frontend development on web application projects.',
+      'Gained hands-on exposure to working with application APIs.',
+      'Worked within a modern frontend development workflow.',
     ],
-    placeholder: true,
+    stack: ['React', 'TypeScript', 'JavaScript', 'HTML', 'Tailwind CSS', 'Vite'],
   },
+]
+
+export const education: TimelineEntry[] = [
   {
     period: `Expected ${profile.education.expectedGraduation}`,
     title: profile.education.degree,

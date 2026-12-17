@@ -1,12 +1,13 @@
 import { About } from '@/components/about'
 import { Contact, SiteFooter } from '@/components/contact'
+import { Experience } from '@/components/experience'
 import { Hero } from '@/components/hero'
 import { Section } from '@/components/section'
 import { SiteHeader } from '@/components/site-header'
 import { Skills } from '@/components/skills'
 import { Timeline } from '@/components/timeline'
 import { Work } from '@/components/work'
-import { community, experience } from '@/lib/content'
+import { community } from '@/lib/content'
 
 export default function Home() {
   return (
@@ -27,7 +28,7 @@ export default function Home() {
           }
           intro="Where I've worked and studied."
         >
-          <Timeline entries={experience} />
+          <Experience />
         </Section>
         <Skills />
         <Section
