@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import { profile } from '@/lib/content'
 import { Reveal } from './reveal'
 import { Section } from './section'
@@ -35,20 +36,13 @@ export function About() {
 
         <Reveal delay={100}>
           <figure className="grid gap-6 sm:grid-cols-5">
-            <div
-              role="img"
-              aria-label="Portrait placeholder — replace with a photo of Chibuikem Victor Ugwu"
-              className="relative flex aspect-[4/5] items-end overflow-hidden rounded-md border border-border bg-card p-4 sm:col-span-2"
-            >
-              <span
-                aria-hidden="true"
-                className="absolute inset-0 flex items-center justify-center font-serif text-8xl text-muted-foreground/30"
-              >
-                CVU
-              </span>
-              <span className="relative text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
-                Portrait — add photo
-              </span>
+            <div className="relative aspect-[4/5] overflow-hidden rounded-md border border-border bg-card sm:col-span-2">
+              <Image
+                src="/portrait.jpg"
+                alt={profile.name}
+                fill
+                className="object-cover object-top"
+              />
             </div>
             <dl className="flex flex-col sm:col-span-3">
               {facts.map((fact) => (

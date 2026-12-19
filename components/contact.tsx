@@ -1,4 +1,4 @@
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowUpRight, ArrowUp } from 'lucide-react'
 import { profile, socials } from '@/lib/content'
 import { Reveal } from './reveal'
 
@@ -55,17 +55,65 @@ export function Contact() {
   )
 }
 
+
 export function SiteFooter() {
   return (
-    <footer className="border-t border-border px-5 py-8 md:px-10">
-      <div className="mx-auto flex max-w-6xl flex-col gap-4 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-        <a href="#top" className="font-serif text-xl text-foreground">
-          {profile.brand}
-        </a>
-        <p>
-          {profile.name} · {profile.location}
-        </p>
-        <p>© {new Date().getFullYear()} {profile.name}</p>
+    <footer className="border-t border-border px-5 py-10 md:px-10">
+      <div className="mx-auto max-w-6xl">
+
+        <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+
+          <div className="space-y-3">
+            <a
+              href="#top"
+              className="text-sm font-semibold tracking-tight hover:opacity-70 transition-opacity"
+            >
+              {profile.brand}
+            </a>
+
+            <h2 className="font-serif text-4xl leading-none tracking-tight md:text-6xl">
+              Still building.
+            </h2>
+
+            <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
+              Exploring the web, backend systems and AI -
+              one project at a time.
+            </p>
+          </div>
+
+          <a
+            href="#top"
+            className="group inline-flex w-fit items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
+          >
+            Back to top
+            <ArrowUp
+              size={15}
+              className="transition-transform group-hover:-translate-y-1"
+              aria-hidden="true"
+            />
+          </a>
+
+        </div>
+
+        <div className="mt-12 flex flex-col gap-3 border-t border-border pt-5 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+
+          <p>
+            © {new Date().getFullYear()} {profile.name}
+          </p>
+
+          <p>
+            {profile.location}
+          </p>
+
+          <a
+            href="#contact"
+            className="inline-flex items-center gap-1 hover:text-foreground transition-colors"
+          >
+            Get in touch
+            <ArrowUpRight size={12} aria-hidden="true" />
+          </a>
+
+        </div>
       </div>
     </footer>
   )
