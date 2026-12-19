@@ -32,7 +32,7 @@ export function Hero() {
           </span>
         </h1>
 
-        <div className="grid gap-10 border-t border-border pt-8 md:grid-cols-12 md:gap-8">
+        <div className="grid gap-10 pt-8 md:grid-cols-12 md:gap-8">
           <p
             className="text-lg leading-relaxed text-pretty md:col-span-6 md:text-xl animate-rise"
             style={{ animationDelay: '420ms' }}

@@ -18,14 +18,12 @@ export const metadata: Metadata = {
   generator: 'v0.app',
   icons: {
     icon: [
-      { url: '/icon-light-32x32.png', media: '(prefers-color-scheme: light)' },
-      { url: '/icon-dark-32x32.png', media: '(prefers-color-scheme: dark)' },
-      { url: '/icon.svg', type: 'image/svg+xml' },
+      { url: '/naijadebugger_brand_logo.svg', type: 'image/svg+xml' },
     ],
-    apple: '/apple-icon.png',
+    // JPG/PNG for apple-touch-icon since iOS generally doesn't render SVGs there
+    apple: '/naijadebugger_brand_logo.jpg',
   },
 }
-
 export const viewport: Viewport = {
   colorScheme: 'dark',
   themeColor: '#121211',
